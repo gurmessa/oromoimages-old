@@ -1,0 +1,144 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <meta name="author" content="oromo images">
+    
+    
+
+    <title>OromoImages</title>
+    <link href="{% static 'imagestock/vendor/jquery/temp/jquery-ui.min.css'%}" rel="stylesheet">
+
+    <!-- Bootstrap core CSS -->
+    <link href="{% static 'imagestock/vendor/bootstrap/css/bootstrap.min.css'%}" rel="stylesheet">
+
+    <!-- Custom fonts for this template -->
+    <link href="{% static 'imagestock/vendor/font-awesome/css/font-awesome.min.css'%}" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700,300italic,400italic,700italic" rel="stylesheet" type="text/css">
+
+    <!-- Custom styles for this template -->
+    <link href="{% static 'imagestock/css/landing-page.css'%}" rel="stylesheet">
+    <!-- icon -->
+    <link rel="icon" href="{% static 'imagestock/img/oi-logo.png' %}">
+<!-- Material Design Bootstrap -->
+    <!-- <link href="% static 'imagestock/vendor/mdb/css/mdb.min.css'%" rel="stylesheet">-->
+<!--
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/mdbootstrap/4.5.8/css/mdb.min.css" rel="stylesheet">
+-->
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-131284361-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'UA-131284361-1');
+    </script>
+
+
+
+    {% block style%}{% endblock style %}
+  </head>
+
+  <body class="bg-light">
+
+    <header>
+      <div class="collapse bg-dark" id="navbarHeader">
+        <div class="container">
+          <div class="row">
+            <div class="col-sm-8 col-md-7 py-4">
+              <h4 class="text-white">About</h4>
+              <p class="text-muted">The number one website to search ,download and share photos related to oromo & oromia</p>
+            </div>
+            <div class="col-sm-4 offset-md-1 py-4">
+              <h4 class="text-white">Contact</h4>
+              <ul class="list-unstyled">
+                <li><a href="https://t.me/oromoimages" class="text-white">Follow on Telegram </a></li>
+                <li><a href="https://www.facebook.com/oromoimages" class="text-white">Like on Facebook</a></li>
+                <li><a href="#" class="text-white">Email me</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="navbar navbar-dark bg-success box-shadow ">
+        <div class="container ">
+          <a href="{% url 'imagestock:home' %}" class="navbar-brand d-flex align-items-center">
+              <img src="{% static 'imagestock/img/oi-logo.png' %}" width="35" height="auto"/>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2" hidden><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+
+              <strong class="badge badge-dark  text-light">Oromo</strong>
+            <strong class="text-light badge badge-danger ">Images</strong>
+
+          </a>
+        <nav class="nav mr-auto nav-justified">
+          <a class="nav-item text-white" href="{% url 'imagestock:type' type='trending'%}" style="padding: 5px">Trending</a>
+          <a class="nav-item text-white" href="{% url 'imagestock:type' type='popular'%}" style="padding: 5px">Popular</a>
+          <a class="nav-item  active text-white" href="{% url 'imagestock:type' type='new'%}"  style="padding: 5px">New</a>
+
+        </nav>
+
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarHeader" aria-controls="navbarHeader" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <a
+
+                  href="{% url 'account:upload' %}"
+                  class="btn btn-dark">
+
+              <span class="fa fa-upload"></span>Upload</a>
+        </div>
+      </div>
+    </header>
+
+
+
+
+
+
+    {% block content %}
+    {% endblock content %}
+
+
+     <!-- /.container -->
+
+    <footer class="text-muted">
+      <div class="container">
+        <p class="float-right">
+          <a class="text-success" href="#">Back to top</a>
+        </p>
+        <p>Copyright &copy; Oromo images 2018 </p>
+      </div>
+    </footer>
+
+
+
+    <!-- Bootstrap core JavaScript -->
+    <script src="{% static 'imagestock/vendor/jquery/temp/jquery.min.js' %}"></script>
+    <script src="{% static 'imagestock/vendor/bootstrap/js/bootstrap.bundle.min.js'  %}"></script>
+    <!--<script src=" static 'imagestock/vendor/mdb/js/mdb.min.js'  "></script>-->
+
+
+    <script src="{% static 'imagestock/vendor/jquery/temp/jquery-ui.min.js' %}">
+        $(document).ready(function () {
+            {% block domready %}
+            {% endblock domready%}
+        })
+    </script>
+
+    <!--
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mdbootstrap/4.5.8/js/mdb.min.js"></script>
+    -->
+
+    {% block javascript %}
+    {% endblock javascript %}
+  </body>
+
+</html>

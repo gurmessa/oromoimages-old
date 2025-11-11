@@ -1,0 +1,142 @@
+{% extends 'account/dashboard/base.html' %}
+{%  load static %}
+{% load cloudinary %}
+{% load thumbnail %}
+
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item active">Drafts</li>
+{% endblock breadcrumb %}
+
+
+{%  block content %}
+    <div class="row">
+    {% for image in images %}
+        <div class="col-md-4">
+            <div class="card mb-3 box-shadow">
+
+
+                {% thumbnail image.imageurl "300" crop="center" as im %}
+                    <a href="{{ image.imageurl.url }}">
+                    <img class="card-img-top"
+                          src="{{ im.url }}" width="{{ im.width }}" height="{{ im.height }}"
+
+                     alt="{{ image.category.name }}"       > </a>
+                {% endthumbnail %}
+                    <div class="card-body">
+                          <p class="card-text">{{ image.name }} </p>
+                          <p class="card-text">{{ image.nameAfaanOromoo }} </p>
+                              {% for tag in image.tags.all%}
+                                <a href="#" class="list-inline-item text-success">
+                                    <h5><span class="text-success">#{{tag.name}}</span></h5></a>
+                             {% endfor %}
+                          <br/>
+                          <small class="text-muted "><i class="fa fa-eye te"></i>{{ image.viewCount }}     </small>
+                          <small class="text-muted"><i class="fa fa-download"></i>{{ image.downloadCount }}</small>
+
+                        <div class="btn-group btn-group-sm float-right " role="group" aria-label="Basic example">
+                              <button type="button" onclick='tagsHandler("{{ image.pk }}",{{ image.get_tags }})' class="btn btn-success btn-edit"  data-toggle="modal" data-target="#editModal{{ image.pk }}">Edit</button>
+                              <button type="button" class="btn btn-danger" data-toggle="modal" data-target="#deleteModal{{ image.pk }}">Delete</button>
+                          </div>
+                    </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="modal" id="deleteModal{{ image.pk }}"tabindex="-1" role="dialog">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title">Modal title</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div class="modal-body">
+                <p>Are you sure you want to delete the image</p>
+              </div>
+              <div class="modal-footer">
+                  <a class="btn btn-danger" href="{% url 'account:delete-unpublished-photo' pk=image.pk%}">Delete</a>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Dismiss</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal fade" id="editModal{{ image.pk }}" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">New message</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <form class="form-control" method="post"
+                      action="{% url 'account:edit-unpublished-photo' pk=image.pk%}"
+                      >
+
+              <div class="modal-body">
+                     <div class="form-group">
+                        <label for="recipient-name" class="col-form-label">Name:</label>
+                        <input type="text" name="name" class="form-control" id="name" value="{{ image.name }}">
+                      </div>
+                     <div class="form-group">
+                        <label for="recipient-name" class="col-form-label">Name in Afaan Oromoo:</label>
+                        <input type="text" name="nameAfaanOromoo" class="form-control" id="name" value="{{ image.nameAfaanOromoo }}">
+                      </div>
+
+
+                  {% csrf_token %}
+
+                    <input type="text" name="tags" placeholder="Tags" class="tm-input{{ image.id }}"/>
+
+
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <input type="submit" class="btn btn-primary " value="Edit">
+              </div>
+                  </form>
+            </div>
+          </div>
+        </div>
+    {% endfor %}
+
+
+
+
+    </div>
+{% endblock %}
+
+
+{% block javascript %}
+  <script src="{% static 'account/vendor/tagmanager/tagmanager.js'%}"></script>
+
+    <script>
+
+function tagsHandler(id,tags){
+        //alert("hi"+id+ tags);
+        jQuery(".tm-input"+id).tagsManager({
+          prefilled: tags
+        });
+
+        fixTagsCSS();
+        jQuery(".tm-input"+id).on('tm:pushed', function(e, tag) {
+            fixTagsCSS()
+        });
+
+}
+
+function fixTagsCSS() {
+        $(".tm-tag-remove").addClass("badge badge-light");
+        $(".tm-tag-remove").css({"paddind":"5px","margin":"5px"});
+        $(".tm-tag").css({"paddind":"5px","margin":"5px"});
+        $(".tm-tag").addClass("badge badge-success badge-pill")
+}
+
+
+    </script>
+{% endblock javascript %}

@@ -1,0 +1,5 @@
+.htaccess
+media/*
+imagestock/migrations/0001_initial.py
+imagestock/migrations/*
+account/migrations/*

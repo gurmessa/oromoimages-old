@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>oromoimages</title>
+
+    <!-- Bootstrap core CSS -->
+    <link href="{% static 'imagestock/vendor/bootstrap/css/bootstrap.min.css'%}" rel="stylesheet">
+
+    <!-- Custom fonts for this template -->
+    <link href="{% static 'imagestock/vendor/font-awesome/css/font-awesome.min.css'%}" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css?family=Lato:300,400,700,300italic,400italic,700italic" rel="stylesheet" type="text/css">
+
+    <!-- Custom styles for this template -->
+    <link href="{% static 'account/css/base.css' %}" rel="stylesheet">
+
+  </head>
+
+  <body class="{% block body-class %}{% endblock body-class %}">
+
+
+    {% block content %}
+    {% endblock content %}
+
+    <!-- Bootstrap core JavaScript -->
+    <script src="{% static 'imagestock/vendor/jquery/jquery.min.js' %}"></script>
+    <script src="{% static 'imagestock/vendor/bootstrap/js/bootstrap.bundle.min.js'  %}"></script>
+
+  {% block js-content %}
+
+  {% endblock js-content %}
+  </body>
+
+</html>

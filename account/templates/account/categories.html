@@ -1,0 +1,170 @@
+{% extends 'account/dashboard/base.html' %}
+{%  load static %}
+{%  load thumbnail %}
+
+{% block style %}
+    <link href="{% static 'imagestock/css/backgroud.css' %}" rel="stylesheet">
+    <link href="{% static 'imagestock/css/cards-gallery.css' %}" rel="stylesheet">
+
+
+
+    <script src="{% static 'account/vendor/jquery/jquery.min.js'%}"></script>
+    <script src="{% static 'account/vendor/tagmanager/tagmanager.js'%}"></script>
+
+    <script>
+
+    	
+    	
+
+	function tagsHandler(id,tags){
+		 
+		    console.log(id);
+	        jQuery(".tm-input"+id).tagsManager({
+	          prefilled: tags
+	        });
+
+	        fixTagsCSS();
+	        jQuery(".tm-input"+id).on('tm:pushed', function(e, tag) {
+	            fixTagsCSS()
+	        });
+
+	}
+
+	function fixTagsCSS() {
+	        $(".tm-tag-remove").addClass("badge badge-light");
+	        $(".tm-tag-remove").css({"paddind":"5px","margin":"5px"});
+	        $(".tm-tag").css({"paddind":"5px","margin":"5px"});
+	        $(".tm-tag").addClass("badge badge-success badge-pill")
+	}
+
+    </script>
+
+{% endblock style %}
+
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item active">Categories</li>
+{% endblock breadcrumb %}
+{%  block content %}
+
+			<div class="container text-center">
+				<button class="btn btn-primary mb-5" data-toggle="modal" data-target="#addCategoryModal"
+
+				> Add category</button>
+			</div>
+			<div class="row">
+
+              {% for category in categories %}
+
+              <div class="col-md-6 col-lg-4 ">
+                  <div class="card  transform-on-hover">
+                    <a  href="{% url 'imagestock:category' category=category.title %}">
+                      <div  class="row card-body text-center p-0 m-0">
+                      <div class="col-8 p-0 m-0" >  
+                      {% thumbnail category.get_images.0.imageurl "200x200" crop="top" as im %}
+                       <img class="img-responsive card-img-top rounded"
+                            src="{{ im.url }}"  height="{{ im.height }}"
+                            alt="{{ im.name }}{{ im.nameAfaanOromoo }}">
+                          {% empty %}
+                          <p>No image</p>
+                      {% endthumbnail %}
+                      </div>
+
+                      <div class="col-4 pl-2 pr-0 " >
+                      {% thumbnail category.get_images.1.imageurl "100x100" crop="top" as im %}
+                          <img class="img-responsive rounded pb-1" src="{{ im.url }}"  height="{{ im.height }}" 
+                          style="width: 100%;" 
+                                alt="" style="background: green">
+                       {% endthumbnail %}
+                      
+                      {% thumbnail category.get_images.2.imageurl "100x100" crop="top" as im %}
+                          <img class="img-responsive rounded pt-1" src="{{ im.url }}"  height="{{ im.height }}"
+                                style="width: 100%" alt="">
+                       {% endthumbnail %}
+                      </div>
+
+
+                      </div>
+
+                    </a>
+                      <div class="card-header">
+                          <h6 class="text-center"><a href="{% url 'imagestock:category' category=category.title %}">{{ category.title }}</a></h6>
+
+                          <form method="post" action="{% url 'account:edit-category' pk=category.pk %}" class="form-control"> 
+                       
+				                <div class="form-group">
+				                    <label for="recipient-name" class="col-form-label">Title:</label>
+				                    <input type="text" name="title" class="form-control" id="title" value="{{ category.title }}">
+				                </div>
+                 				 {% csrf_token %}
+
+                    			<input type="text" name="tags" placeholder="Tags" class="tm-input{{ category.id }}"/>
+
+
+                    			<script type="text/javascript">
+                    				tagsHandler("{{ category.pk }}","{{ category.get_my_tag }}")
+                    			</script>
+
+                    			<input type="submit" class="btn btn-primary">
+                    			<a href="{% url 'account:delete-category' pk=category.pk %}" class="btn btn-danger">Delete</a>	
+                          </form>
+                      </div>
+                  </div>
+              </div>
+         
+              {% endfor %}
+
+          </div>
+
+
+
+		
+<!-- Modal -->
+		<div class="modal fade" id="addCategoryModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+		  <div class="modal-dialog" role="document">
+		    <div class="modal-content">
+		    <form method="post" action="{% url 'account:add-category'  %}" class="form-control"> 
+		      <div class="modal-header">
+		        <h5 class="modal-title" id="exampleModalLabel">Add category</h5>
+		        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+		          <span aria-hidden="true">&times;</span>
+		        </button>
+		      </div>
+		      <div class="modal-body">                 				 
+
+		      					{% csrf_token %}
+
+                       
+				                <div class="form-group">
+				                    <label for="recipient-name" class="col-form-label">Title:</label>
+				                    <input type="text" name="title" class="form-control" id="title" required>
+				                </div>
+
+				                <div class="form-group">
+				                    <label for="recipient-name" class="col-form-label">Tags:</label>
+				                    <input type="text" name="tags" class="form-control" id="title" placeholder="comma separated tags" required>
+				                </div>
+
+
+
+		      </div>
+		      <div class="modal-footer">
+		        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+		        <input type="submit" class="btn btn-primary" value="add" />
+		      </div>
+
+            </form>
+		    </div>
+		  </div>
+		
+{% endblock content %}
+
+
+
+
+{% block javascript %}
+    <script>
+
+
+</script>
+{% endblock javascript %}

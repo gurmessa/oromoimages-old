@@ -1,0 +1,49 @@
+{% extends 'account/dashboard/base.html' %}
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item active">My profile</li>
+{% endblock breadcrumb %}
+{% block content %}
+
+            <div class="jumbotron media  pt-4 pb-4">
+
+              <img class="img img-rounded float-left align-self-center mr-3" width="200" height="auto"
+                   src="{{ user.profile_pic.url }}"
+                    style="margin-left: 50px;padding-right: 0px"
+              >
+            <div class="list-group  border-success text-center float-right">
+                  <a href="#" class="list-group-item list-group-item-action bg-light text-dark">
+                    Images <span class="badge badge-success">{{ user.photographer.get_total_images }}</span>
+                  </a>
+                  <a href="#" class="list-group-item list-group-item-action bg-light text-dark">
+                      Downloads <span class="badge badge-success">{{ user.photographer.get_total_download }}</span>
+                  </a>
+                  <a href="#" class="list-group-item list-group-item-action bg-light text-dark">
+                      Views <span class="badge   badge-success">{{ user.photographer.get_total_views }}</span>
+                  </a>
+                  <a href="#" class="list-group-item list-group-item-action bg-light text-dark">
+                      Likes  <span class="badge  badge-success">{{ user.photographer.get_total_likes }}</span>
+                  </a>
+            </div>
+            <div class="media-body align-self-center">
+              <h5 class="display-4 text-center">{{ user.first_name }} {{ user.last_name }}</h5>
+
+
+
+              <div class=" mx-auto text-center justify-content-center" >
+
+                <ul class="list-inline">
+                 {% for tag in user.photographer.top_tags%}
+                    <a href="{% url 'imagestock:tag' tag=tag %}" class="list-inline-item">
+                        <h5><span class="badge badge-success badge-pill">{{tag}}</span></h5></a>
+                 {% endfor %}
+
+                </ul>
+              </div>
+            </div>
+        </div>
+
+
+
+
+{% endblock content %}

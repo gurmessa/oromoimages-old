@@ -1,0 +1,714 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="98c612fb-66c0-4e11-ba64-3db8bdb027c9" name="Default" comment="">
+      <change beforePath="$PROJECT_DIR$/db.sqlite3" beforeDir="false" afterPath="$PROJECT_DIR$/db.sqlite3" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/oromoimages/settings.py" beforeDir="false" afterPath="$PROJECT_DIR$/oromoimages/settings.py" afterDir="false" />
+    </list>
+    <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="CoverageDataManager">
+    <SUITE FILE_PATH="coverage/oromoimages$base.coverage" NAME="base Coverage Results" MODIFIED="1544509592004" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="true" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/oromoimages/settings" />
+  </component>
+  <component name="DatabaseView">
+    <option name="SHOW_INTERMEDIATE" value="true" />
+    <option name="GROUP_DATA_SOURCES" value="true" />
+    <option name="GROUP_SCHEMA" value="true" />
+    <option name="GROUP_CONTENTS" value="false" />
+    <option name="SORT_POSITIONED" value="false" />
+    <option name="SHOW_TABLE_DETAILS" value="true" />
+    <option name="SHOW_EMPTY_GROUPS" value="false" />
+    <option name="AUTO_SCROLL_FROM_SOURCE" value="false" />
+    <expand />
+    <select />
+  </component>
+  <component name="DjangoConsoleOptions" custom-start-script="import sys; print('Python %s on %s' % (sys.version, sys.platform))&#10;import django; print('Django %s' % django.get_version())&#10;sys.path.extend([WORKING_DIR_AND_PYTHON_PATHS])&#10;if 'setup' in dir(django): django.setup()&#10;import django_manage_shell; django_manage_shell.run(PROJECT_ROOT)">
+    <option name="myCustomStartScript" value="import sys; print('Python %s on %s' % (sys.version, sys.platform))&#10;import django; print('Django %s' % django.get_version())&#10;sys.path.extend([WORKING_DIR_AND_PYTHON_PATHS])&#10;if 'setup' in dir(django): django.setup()&#10;import django_manage_shell; django_manage_shell.run(PROJECT_ROOT)" />
+  </component>
+  <component name="FileEditorManager">
+    <leaf SIDE_TABS_SIZE_LIMIT_KEY="300">
+      <file pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/imagestock/views.py">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="391">
+              <caret line="23" column="40" selection-start-line="23" selection-start-column="40" selection-end-line="23" selection-end-column="40" />
+              <folding>
+                <element signature="e#0#11#0" expanded="true" />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/imagestock/templates/imagestock/category_2.html">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="2873">
+              <caret line="169" selection-start-line="169" selection-end-line="169" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/imagestock/templates/imagestock/view_image.html">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="4556">
+              <caret line="268" column="17" selection-start-line="268" selection-start-column="17" selection-end-line="268" selection-end-column="17" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/imagestock/templates/imagestock/download.html">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="952">
+              <caret line="66" column="14" selection-start-line="66" selection-start-column="14" selection-end-line="66" selection-end-column="14" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/account/urls.py">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="850">
+              <caret line="53" column="28" selection-start-line="53" selection-start-column="28" selection-end-line="53" selection-end-column="37" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/account/views.py">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="8840">
+              <caret line="537" column="14" selection-start-line="537" selection-start-column="14" selection-end-line="537" selection-end-column="14" />
+              <folding>
+                <element signature="e#0#39#0" expanded="true" />
+              </folding>
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/account/serializer.py">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="425">
+              <caret line="34" column="45" selection-start-line="34" selection-start-column="41" selection-end-line="34" selection-end-column="45" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/oromoimages/settings.py">
+          <provider selected="true" editor-type-id="text-editor">
+            <state>
+              <caret column="33" selection-start-column="33" selection-end-column="33" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/oromoimages/base_setting.py">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="102">
+              <caret line="6" column="40" selection-start-line="6" selection-start-column="40" selection-end-line="6" selection-end-column="40" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/oromoimages/production_setting.py">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="51">
+              <caret line="3" column="13" selection-start-line="3" selection-start-column="13" selection-end-line="3" selection-end-column="13" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+    </leaf>
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="HTML File" />
+        <option value="CSS File" />
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
+  <component name="FindInProjectRecents">
+    <findStrings>
+      <find>profile</find>
+      <find>downlo</find>
+      <find>downloAD</find>
+      <find>alert</find>
+      <find>like</find>
+      <find>heart</find>
+      <find>40</find>
+      <find>image</find>
+      <find>share</find>
+      <find>onc</find>
+      <find>twitte</find>
+      <find>time</find>
+      <find>datetime</find>
+      <find>modif</find>
+      <find>upload</find>
+      <find>dow</find>
+      <find>slugify</find>
+      <find>round_corner</find>
+      <find>uploa</find>
+      <find>th</find>
+      <find>id</find>
+      <find>view</find>
+      <find>pk</find>
+      <find>download-id</find>
+      <find>confirm_photos</find>
+      <find>sig</find>
+      <find>img</find>
+      <find>AddImage</find>
+      <find>Toke</find>
+      <find>TOKEN</find>
+    </findStrings>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="IdeDocumentHistory">
+    <option name="CHANGED_PATHS">
+      <list>
+        <option value="$PROJECT_DIR$/account/templates/registration/password_reset_subject.txt" />
+        <option value="$PROJECT_DIR$/account/templates/registration/password_reset_done.html" />
+        <option value="$PROJECT_DIR$/account/templates/registration/password_reset_form.html" />
+        <option value="$PROJECT_DIR$/account/templates/registration/password_reset_email.html" />
+        <option value="$PROJECT_DIR$/account/templates/account/dashboard/login.html" />
+        <option value="$PROJECT_DIR$/account/templates/registration/password_reset_confirm.html" />
+        <option value="$PROJECT_DIR$/account/templates/registration/password_reset_complete.html" />
+        <option value="$PROJECT_DIR$/account/authentication.py" />
+        <option value="$PROJECT_DIR$/imagestock/apps.py" />
+        <option value="$PROJECT_DIR$/imagestock/static/imagestock/css/view-image.css" />
+        <option value="$PROJECT_DIR$/imagestock/templates/imagestock/paginator.html" />
+        <option value="$PROJECT_DIR$/account/templates/account/dashboard/tables.html" />
+        <option value="$PROJECT_DIR$/account/templates/account/profile.html" />
+        <option value="$PROJECT_DIR$/account/templates/registration/login.html" />
+        <option value="$PROJECT_DIR$/account/templates/account/dashboard.html" />
+        <option value="$PROJECT_DIR$/account/static/account/js-photo/basic-upload.js" />
+        <option value="$PROJECT_DIR$/account/templates/account/upload_photo2.html" />
+        <option value="$PROJECT_DIR$/account/urls.py" />
+        <option value="$PROJECT_DIR$/account/templates/account/dashboard/charts.html" />
+        <option value="$PROJECT_DIR$/oromoimages/server-settings.py" />
+        <option value="$PROJECT_DIR$/oromoimages/settings/base.py" />
+        <option value="$PROJECT_DIR$/oromoimages/settings/production.py" />
+        <option value="$PROJECT_DIR$/oromoimages/settings/development.py" />
+        <option value="$PROJECT_DIR$/oromoimages/development-setting.py" />
+        <option value="$PROJECT_DIR$/account/forms.py" />
+        <option value="$PROJECT_DIR$/account/templates/account/editprofile.html" />
+        <option value="$PROJECT_DIR$/account/templates/account/drafts.html" />
+        <option value="$PROJECT_DIR$/account/templates/account/photos.html" />
+        <option value="$PROJECT_DIR$/account/templates/account/deleted-photos.html" />
+        <option value="$PROJECT_DIR$/.gitignore" />
+        <option value="$PROJECT_DIR$/account/templates/account/dashboard/index.html" />
+        <option value="$PROJECT_DIR$/oromoimages/development_setting.py" />
+        <option value="$PROJECT_DIR$/account/templates/account/dashboard/main-base.html" />
+        <option value="$PROJECT_DIR$/account/templates/account/dashboard/base.html" />
+        <option value="$PROJECT_DIR$/imagestock/static/imagestock/css/backgroud.css" />
+        <option value="$PROJECT_DIR$/imagestock/templates/imagestock/login_modal.html" />
+        <option value="$PROJECT_DIR$/imagestock/admin.py" />
+        <option value="$PROJECT_DIR$/imagestock/static/imagestock/css/landing-page.css" />
+        <option value="$PROJECT_DIR$/account/views.py" />
+        <option value="$PROJECT_DIR$/imagestock/urls.py" />
+        <option value="$PROJECT_DIR$/oromoimages/settings.py" />
+        <option value="$PROJECT_DIR$/account/templates/account/confirm-photos.html" />
+        <option value="$PROJECT_DIR$/imagestock/templates/imagestock/base.html" />
+        <option value="$PROJECT_DIR$/imagestock/templates/imagestock/download.html" />
+        <option value="$PROJECT_DIR$/imagestock/templates/imagestock/category_2.html" />
+        <option value="$PROJECT_DIR$/imagestock/models.py" />
+        <option value="$PROJECT_DIR$/oromoimages/production_setting.py" />
+        <option value="$PROJECT_DIR$/imagestock/templates/imagestock/home.html" />
+        <option value="$PROJECT_DIR$/account/serializer.py" />
+        <option value="$PROJECT_DIR$/imagestock/templates/imagestock/view_image.html" />
+        <option value="$PROJECT_DIR$/imagestock/views.py" />
+      </list>
+    </option>
+  </component>
+  <component name="ProjectFrameBounds" extendedState="6">
+    <option name="x" value="57" />
+    <option name="y" value="-4" />
+    <option name="width" value="1307" />
+    <option name="height" value="660" />
+  </component>
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true" />
+  <component name="ProjectView">
+    <navigator proportions="" version="1">
+      <foldersAlwaysOnTop value="true" />
+    </navigator>
+    <panes>
+      <pane id="ProjectPane" />
+      <pane id="Scope" />
+    </panes>
+  </component>
+  <component name="PropertiesComponent">
+    <property name="DefaultHtmlFileTemplate" value="HTML File" />
+    <property name="SearchEverywhereHistoryKey" value="sett&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/oromoimages/settings.py&#10;url&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/account/urls.py&#10;view&#9;null&#9;null&#10;ur&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/imagestock/urls.py&#10;ca&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/imagestock/templates/imagestock/category_2.html&#10;vi&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/imagestock/templates/imagestock/view_image.html&#10;ser&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/account/serializer.py&#10;mo&#9;null&#9;null&#10;models&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/account/models.py&#10;mode&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/imagestock/models.py&#10;cat&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/imagestock/templates/imagestock/category_2.html&#10;dr&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/account/templates/account/drafts.html&#10;profile&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/account/templates/account/editprofile.html&#10;uplo&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/account/templates/account/upload_photo2.html&#10;base&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/account/templates/account/dashboard/base.html&#10;log&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/account/templates/registration/login.html&#10;sign&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/account/templates/account/signup.html&#10;cate&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/imagestock/templates/imagestock/category_2.html&#10;mod&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/imagestock/models.py&#10;chart&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/account/templates/account/dashboard/charts.html&#10;uploa&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/account/templates/account/upload_photo2.html&#10;vie&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/imagestock/views.py&#10;dow&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/imagestock/templates/imagestock/download.html&#10;home&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/imagestock/templates/imagestock/home.html&#10;basic&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/account/static/account/js-photo/basic-upload.js&#10;fileu&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/account/static/account/js-photo/jquery.fileupload.js&#10;ho&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/imagestock/templates/imagestock/home.html&#10;char&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/account/templates/account/dashboard/charts.html&#10;la&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/imagestock/static/imagestock/css/landing-page.css&#10;landing&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/imagestock/static/imagestock/css/landing-page.css&#10;views&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/account/views.py&#10;hom&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/imagestock/templates/imagestock/home.html&#10;cha&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/account/templates/account/dashboard/charts.html&#10;adm&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/imagestock/admin.py&#10;set&#9;null&#9;null&#10;bas&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/imagestock/templates/imagestock/base.html&#10;v&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/imagestock/views.py&#10;ba&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/imagestock/templates/imagestock/base.html&#10;da&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/account/templates/account/dashboard.html&#10;se&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/oromoimages/settings.py&#10;a&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/imagestock/templates/imagestock/category_2.html&#10;h&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/imagestock/templates/imagestock/home.html&#10;das&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/account/templates/account/dashboard.html&#10;u&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/imagestock/urls.py&#10;fo&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/account/forms.py&#10;s&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/account/templates/account/signin.html&#10;sig&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/account/templates/account/signup.html&#10;lan&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/imagestock/static/imagestock/css/landing-page.css&#10;b&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/imagestock/templates/imagestock/base.html&#10;c&#9;FILE&#9;file:///home/gurmessa/PycharmProjects/oromoimages/account/templates/account/dashboard/change-password.html" />
+    <property name="WebServerToolWindowFactoryState" value="false" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/../gadaapost" />
+    <property name="list.type.of.created.stylesheet" value="CSS" />
+    <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
+    <property name="settings.editor.selected.configurable" value="com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable" />
+  </component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\BINOM\PycharmProjects\oromoimages\imagestock\static\imagestock\img" />
+      <recent name="$PROJECT_DIR$/oromoimages/settings" />
+      <recent name="$PROJECT_DIR$/account/templates/account" />
+      <recent name="$PROJECT_DIR$/imagestock/static/imagestock/vendor" />
+      <recent name="$PROJECT_DIR$/account/static/account/js-photo" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/imagestock/templates/imagestock/common" />
+      <recent name="$PROJECT_DIR$/oromoimages" />
+      <recent name="$PROJECT_DIR$/oromoimages/settings" />
+      <recent name="$PROJECT_DIR$/account/templates" />
+      <recent name="$PROJECT_DIR$/account/templates/account" />
+    </key>
+  </component>
+  <component name="RunDashboard">
+    <option name="ruleStates">
+      <list>
+        <RuleState>
+          <option name="name" value="ConfigurationTypeDashboardGroupingRule" />
+        </RuleState>
+        <RuleState>
+          <option name="name" value="StatusDashboardGroupingRule" />
+        </RuleState>
+      </list>
+    </option>
+  </component>
+  <component name="RunManager" selected="Python.base">
+    <configuration name="base" type="PythonConfigurationType" factoryName="Python" temporary="true">
+      <module name="oromoimages" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/oromoimages/settings" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/oromoimages/settings/base.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="oromoimages" type="Python.DjangoServer" factoryName="Django server">
+      <module name="oromoimages" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="launchJavascriptDebuger" value="false" />
+      <option name="port" value="8000" />
+      <option name="host" value="" />
+      <option name="additionalOptions" value="" />
+      <option name="browserUrl" value="" />
+      <option name="runTestServer" value="false" />
+      <option name="runNoReload" value="false" />
+      <option name="useCustomRunCommand" value="false" />
+      <option name="customRunCommand" value="" />
+      <method v="2" />
+    </configuration>
+    <list>
+      <item itemvalue="Django server.oromoimages" />
+      <item itemvalue="Python.base" />
+    </list>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Python.base" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SvnConfiguration">
+    <configuration />
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="98c612fb-66c0-4e11-ba64-3db8bdb027c9" name="Default" comment="" />
+      <created>1522314410215</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1522314410215</updated>
+      <workItem from="1548229923072" duration="761000" />
+      <workItem from="1551353158850" duration="1444000" />
+      <workItem from="1551355588180" duration="1621000" />
+      <workItem from="1551704393917" duration="24000" />
+      <workItem from="1551766227322" duration="629000" />
+      <workItem from="1551767618907" duration="1650000" />
+      <workItem from="1551772929901" duration="1606000" />
+      <workItem from="1551774658158" duration="1372000" />
+      <workItem from="1551869838642" duration="1168000" />
+      <workItem from="1551871250460" duration="508000" />
+      <workItem from="1553080819514" duration="1427000" />
+      <workItem from="1553082529649" duration="882000" />
+      <workItem from="1565598158733" duration="1327000" />
+      <workItem from="1569916250996" duration="32000" />
+    </task>
+    <task id="LOCAL-00001" summary="removed ads">
+      <created>1548230106510</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1548230106510</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
+    <servers />
+  </component>
+  <component name="TimeTrackingManager">
+    <option name="totallyTimeSpent" value="14451000" />
+  </component>
+  <component name="ToolWindowManager">
+    <frame x="-8" y="-8" width="1382" height="744" extended-state="6" />
+    <layout>
+      <window_info active="true" content_ui="combo" id="Project" order="0" visible="true" weight="0.28971255" />
+      <window_info id="Structure" order="1" weight="0.25" />
+      <window_info id="Favorites" order="2" side_tool="true" />
+      <window_info anchor="bottom" id="Message" order="0" />
+      <window_info anchor="bottom" id="Find" order="1" weight="0.32882884" />
+      <window_info anchor="bottom" id="Run" order="2" />
+      <window_info anchor="bottom" id="Debug" order="3" weight="0.3993994" />
+      <window_info anchor="bottom" id="Cvs" order="4" weight="0.25" />
+      <window_info anchor="bottom" id="Inspection" order="5" weight="0.4" />
+      <window_info anchor="bottom" id="TODO" order="6" />
+      <window_info anchor="bottom" id="Event Log" order="7" sideWeight="0.5015129" side_tool="true" weight="0.3289689" />
+      <window_info anchor="bottom" id="Python Console" order="8" />
+      <window_info anchor="bottom" id="Terminal" order="9" sideWeight="0.49848714" weight="0.3289689" />
+      <window_info anchor="bottom" id="Docker" order="10" show_stripe_button="false" />
+      <window_info anchor="bottom" id="Version Control" order="11" />
+      <window_info anchor="bottom" id="TypeScript" order="12" />
+      <window_info anchor="bottom" id="Database Changes" order="13" />
+      <window_info anchor="right" id="Commander" order="0" weight="0.4" />
+      <window_info anchor="right" id="Ant Build" order="1" weight="0.25" />
+      <window_info anchor="right" content_ui="combo" id="Hierarchy" order="2" weight="0.25" />
+      <window_info anchor="right" id="Database" order="3" weight="0.329429" />
+      <window_info anchor="right" id="SciView" order="4" />
+    </layout>
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="1" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="removed ads" />
+    <option name="LAST_COMMIT_MESSAGE" value="removed ads" />
+  </component>
+  <component name="editorHistoryManager">
+    <entry file="file://$PROJECT_DIR$/account/templates/account/signup.html">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="162">
+          <caret line="9" lean-forward="true" selection-start-line="9" selection-end-line="9" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/account/templates/account/dashboard/package.json" />
+    <entry file="file://$PROJECT_DIR$/account/templates/account/dashboard/README.md" />
+    <entry file="file://$PROJECT_DIR$/account/templates/account/upload_photo2.html">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="254">
+          <caret line="43" column="96" selection-start-line="43" selection-start-column="96" selection-end-line="43" selection-end-column="96" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/account/templates/account/dashboard/gulpfile.js">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="288">
+          <caret line="97" column="31" lean-forward="true" selection-start-line="97" selection-start-column="31" selection-end-line="97" selection-end-column="31" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/account/templates/account/dashboard/change-password.html">
+      <provider selected="true" editor-type-id="text-editor" />
+    </entry>
+    <entry file="file://$PROJECT_DIR$/account/templates/account/base.html">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="150">
+          <caret line="21" column="31" selection-start-line="21" selection-start-column="30" selection-end-line="21" selection-end-column="31" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/oromoimages/server-settings.py" />
+    <entry file="file://$PROJECT_DIR$/oromoimages/__init__.py">
+      <provider selected="true" editor-type-id="text-editor" />
+    </entry>
+    <entry file="file://$PROJECT_DIR$/oromoimages/settings/__init__.py" />
+    <entry file="file://$PROJECT_DIR$/oromoimages/settings/base.py" />
+    <entry file="file://$PROJECT_DIR$/account/templates/account/dashboard/charts.html">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="312">
+          <caret line="191" selection-start-line="191" selection-end-line="191" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/account/forms.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="900">
+          <caret line="53" column="44" selection-start-line="53" selection-start-column="44" selection-end-line="53" selection-end-column="44" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/account/templates/account/editprofile.html">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="216">
+          <caret line="12" column="67" selection-start-line="12" selection-start-column="67" selection-end-line="12" selection-end-column="67" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/account/templates/account/photos.html">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="72">
+          <caret line="4" selection-start-line="4" selection-end-line="4" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/.gitignore">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="54">
+          <caret line="3" column="5" selection-start-line="3" selection-start-column="5" selection-end-line="3" selection-end-column="5" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/account/templates/account/drafts.html">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="324">
+          <caret line="18" selection-start-line="18" selection-end-line="24" selection-end-column="34" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/account/templates/account/dashboard/index.html">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="18">
+          <caret line="2" column="18" selection-start-line="2" selection-start-column="18" selection-end-line="2" selection-end-column="18" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/account/templates/registration/logged_out.html">
+      <provider selected="true" editor-type-id="text-editor" />
+    </entry>
+    <entry file="file://$PROJECT_DIR$/account/templates/account/dashboard/main-base.html">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="396">
+          <caret line="22" column="1" selection-start-line="22" selection-start-column="1" selection-end-line="22" selection-end-column="68" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/account/templates/registration/login.html">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="270">
+          <caret line="15" column="16" selection-start-line="15" selection-start-column="16" selection-end-line="15" selection-end-column="16" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/imagestock/templates/imagestock/common/login_modal.html">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="306">
+          <caret line="17" selection-start-line="17" selection-end-line="17" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/imagestock/static/imagestock/css/backgroud.css">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="506">
+          <caret line="56" column="1" selection-start-line="56" selection-start-column="1" selection-end-line="56" selection-end-column="1" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/oromoimages/development_setting.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="396">
+          <caret line="22" column="13" selection-start-line="22" selection-start-column="13" selection-end-line="22" selection-end-column="13" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/imagestock/admin.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="108">
+          <caret line="10" column="50" selection-start-line="10" selection-start-column="50" selection-end-line="10" selection-end-column="50" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/imagestock/static/imagestock/css/landing-page.css">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="216">
+          <caret line="180" column="19" selection-start-line="180" selection-start-column="19" selection-end-line="180" selection-end-column="19" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/account/models.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="54">
+          <caret line="3" selection-start-line="3" selection-end-line="3" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/imagestock/urls.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="204">
+          <caret line="17" selection-start-line="17" selection-end-line="17" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/account/templates/account/deleted-photos.html">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="1683">
+          <caret line="99" column="25" selection-start-line="99" selection-start-column="25" selection-end-line="99" selection-end-column="25" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/account/templates/account/confirm-photos.html">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="561">
+          <caret line="33" column="28" selection-start-line="33" selection-start-column="28" selection-end-line="33" selection-end-column="28" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/imagestock/templates/imagestock/base.html">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="323">
+          <caret line="19" column="16" selection-start-line="19" selection-start-column="16" selection-end-line="19" selection-end-column="16" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/account/templates/account/dashboard/base.html">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="1581">
+          <caret line="93" column="14" selection-start-line="93" selection-start-column="14" selection-end-line="93" selection-end-column="14" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/imagestock/static/imagestock/img/bg3.png">
+      <provider selected="true" editor-type-id="images" />
+    </entry>
+    <entry file="file://$PROJECT_DIR$/imagestock/static/imagestock/img/bg2.png">
+      <provider selected="true" editor-type-id="images" />
+    </entry>
+    <entry file="file://$PROJECT_DIR$/imagestock/static/imagestock/img/bg1.png">
+      <provider selected="true" editor-type-id="images" />
+    </entry>
+    <entry file="file://$PROJECT_DIR$/imagestock/static/imagestock/img/bg-2.jpg">
+      <provider selected="true" editor-type-id="images" />
+    </entry>
+    <entry file="file://$PROJECT_DIR$/imagestock/static/imagestock/img/bg-1.jpg">
+      <provider selected="true" editor-type-id="images" />
+    </entry>
+    <entry file="file://$PROJECT_DIR$/imagestock/static/imagestock/img/bg5.png">
+      <provider selected="true" editor-type-id="images" />
+    </entry>
+    <entry file="file://$PROJECT_DIR$/imagestock/static/imagestock/img/bg4.png">
+      <provider selected="true" editor-type-id="images" />
+    </entry>
+    <entry file="file://$PROJECT_DIR$/imagestock/templates/imagestock/home.html">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="153">
+          <caret line="9" column="13" lean-forward="true" selection-start-line="9" selection-start-column="13" selection-end-line="9" selection-end-column="13" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/imagestock/models.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="328">
+          <caret line="373" selection-start-line="373" selection-end-line="373" />
+          <folding>
+            <element signature="e#0#15#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/imagestock/views.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="391">
+          <caret line="23" column="40" selection-start-line="23" selection-start-column="40" selection-end-line="23" selection-end-column="40" />
+          <folding>
+            <element signature="e#0#11#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/imagestock/templates/imagestock/category_2.html">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="2873">
+          <caret line="169" selection-start-line="169" selection-end-line="169" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/imagestock/templates/imagestock/view_image.html">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="4556">
+          <caret line="268" column="17" selection-start-line="268" selection-start-column="17" selection-end-line="268" selection-end-column="17" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/imagestock/templates/imagestock/download.html">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="952">
+          <caret line="66" column="14" selection-start-line="66" selection-start-column="14" selection-end-line="66" selection-end-column="14" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/account/urls.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="850">
+          <caret line="53" column="28" selection-start-line="53" selection-start-column="28" selection-end-line="53" selection-end-column="37" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/account/views.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="8840">
+          <caret line="537" column="14" selection-start-line="537" selection-start-column="14" selection-end-line="537" selection-end-column="14" />
+          <folding>
+            <element signature="e#0#39#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/account/serializer.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="425">
+          <caret line="34" column="45" selection-start-line="34" selection-start-column="41" selection-end-line="34" selection-end-column="45" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/oromoimages/settings.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state>
+          <caret column="33" selection-start-column="33" selection-end-column="33" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/oromoimages/base_setting.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="102">
+          <caret line="6" column="40" selection-start-line="6" selection-start-column="40" selection-end-line="6" selection-end-column="40" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/oromoimages/production_setting.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="51">
+          <caret line="3" column="13" selection-start-line="3" selection-start-column="13" selection-end-line="3" selection-end-column="13" />
+        </state>
+      </provider>
+    </entry>
+  </component>
+</project>

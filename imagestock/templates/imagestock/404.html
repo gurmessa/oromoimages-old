@@ -1,0 +1,14 @@
+{% extends 'imagestock/base.html' %}
+
+{% block content %}
+<div class="jumbotron">
+  <h1 class="display-3">Something is wrong !!</h1>
+  <p class="lead">
+      Go back to home page</p>
+  <hr class="my-4">
+  <p class="lead">
+    <a class="btn btn-success btn-lg" href="{% url 'imagestock:home' %}" role="button">Home page</a>
+  </p>
+</div>
+
+{% endblock %}

@@ -1,0 +1,125 @@
+{% extends 'account/dashboard/base.html' %}
+{%  load static %}
+
+{% block css %}
+  <link href="{% static 'account/vendor/tagmanager/tagmanager.css'%}" rel="stylesheet">
+{% endblock css %}
+{% block breadcrumb %}
+    <li class="breadcrumb-item active">Upload photo</li>
+{% endblock breadcrumb %}
+
+{% block content %}
+
+{# 1. BUTTON TO TRIGGER THE ACTION #}
+    <form enctype="multipart/form-data" action="{% url 'account:upload' %}">
+        <div id="alert1" class="alert alert-danger" role="alert" style="display: none;">
+            You must fill one of the two
+        </div>
+    <div class="form-row">
+
+        <!--input type="file" name="imageurl" placeholder="image"-->
+
+        <div class="form-group col-md-6">
+          <label for="inputName">Title in English </label>
+          <input type="text"  name="name" class="form-control" id="inputName" placeholder="English">
+        </div>
+        <div class="form-group col-md-6">
+          <label for="inputinputNameAO">Title in Afaan Oromoo</label>
+          <input type="text" name="nameAfaanOromoo" class="form-control" id="inputNameAO" placeholder="Afaan Oromoo">
+        </div>
+      </div>
+       <div id="alert2"  class="alert alert-danger" role="alert" style="display: none;">
+            You must add atleast two tags
+        </div>
+        <div class="form-group col-md-6">
+        <label for="tags">Tags</label>
+        <input type="text" name="tags" id="tags" placeholder="e.g 2018 oromo      press enter after adding a tag" class="tm-input form-control">
+  </div>
+    <button type="button" class="btn btn-primary js-upload-photos">
+      <span class="fa fa-upload"></span> Upload photos
+    </button>
+
+
+
+<div class="well text-muted text-center" style="padding-top: 4rem; padding-bottom: 4rem;" hidden>
+  <span class="glyphicon glyphicon-arrow-down" style="font-size: 4rem;"></span>
+  <h3>Drop Photos Here to Upload</h3>
+  <h5>After filling the form</h5>
+</div>
+
+
+  {# 2. FILE INPUT TO BE USED BY THE PLUG-IN #}
+    <input id="fileupload" type="file" name="image" multiple
+       style="display: none;"
+
+data-url="{% url 'account:upload' %}"
+       >
+
+    </form>
+
+<!--data-form-data='{"csrfmiddlewaretoken": "","test":"test2"}'-->
+{# 3. TABLE TO DISPLAY THE UPLOADED PHOTOS #}
+<table id="gallery" class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Photo</th>
+    </tr>
+  </thead>
+  <tbody>
+
+  </tbody>
+</table>
+
+<div class="modal fade" id="modal-progress" data-backdrop="static" data-keyboard="false">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h4 class="modal-title">Uploading...</h4>
+      </div>
+      <div class="modal-body">
+        <div class="progress">
+          <div class="progress-bar" role="progressbar" style="width: 0%;">0%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}
+
+{% block javascript %}
+
+    {# JQUERY FILE UPLOAD SCRIPTS #}
+  <script src="{% static 'account/js-photo/jquery.ui.widget.js' %}"></script>
+  <script src="{% static 'account/js-photo/jquery.iframe-transport.js' %}"></script>
+  <script src="{% static 'account/js-photo/jquery.fileupload.js' %}"></script>
+
+  {# PHOTOS PAGE SCRIPTS #}
+  <script src="{% static 'account/js-photo/basic-upload.js' %}"></script>
+
+
+  <script src="{% static 'account/vendor/tagmanager/tagmanager.js'%}"></script>
+  <script>
+        jQuery(".tm-input").tagsManager();
+    </script>
+    <script>
+
+    tagsHandler();
+    function tagsHandler(){
+
+            fixTagsCSS();
+            jQuery(".tm-input").on('tm:pushed', function(e, tag) {
+                fixTagsCSS()
+            });
+
+    }
+
+    function fixTagsCSS() {
+            $(".tm-tag-remove").addClass("badge badge-light");
+            $(".tm-tag-remove").css({"paddind":"5px","margin":"5px"});
+            $(".tm-tag").css({"paddind":"5px","margin":"5px"});
+            $(".tm-tag").addClass("badge badge-success badge-pill")
+    }
+
+
+    </script>
+{% endblock javascript %}

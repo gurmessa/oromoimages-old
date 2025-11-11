@@ -1,0 +1,33 @@
+{% extends 'account/dashboard/base.html' %}
+
+{% load crispy_forms_tags %}
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item active">Edit profile</li>
+{% endblock breadcrumb %}
+
+
+{% block content %}
+<div class="row">
+     {% if messages %}
+         <u class="messages alert alert-info form col-lg-6 offset-3">
+            {% for message in messages %}
+                <li class="alert-link {{ message.tags }}">
+                {{ message|safe }}
+                <a href="#" class="close ">x</a>
+                </li>
+            {% endfor %}
+         </u>
+     {% endif %}
+
+<form method="post" enctype="multipart/form-data" class="form col-lg-6 offset-3" action="{% url 'account:edit-profile' %}">
+
+
+    {{user_form|crispy }}
+    {{profile_form|crispy }}
+
+    {% csrf_token %}
+    <input type="submit" class="btn btn-primary" value="Update" />
+</form>
+</div>
+{% endblock content %}

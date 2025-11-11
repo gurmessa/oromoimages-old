@@ -1,0 +1,214 @@
+{% extends 'account/dashboard/base.html' %}
+{%  load static %}
+{%  load thumbnail %}
+
+{% block breadcrumb %}
+    <li class="breadcrumb-item active">My photos</li>
+{% endblock breadcrumb %}
+
+
+{%  block content %}
+     <div id="snackbar">Error occurred when editing</div>
+    <div class="row">
+
+    {% for image in images %}
+        <div class="col-md-4" id="div{{ image.pk }}">
+            <div class="card mb-3 box-shadow">
+                {% thumbnail image.imageurl "300" crop="center" as im %}
+                    <a href="{{ image.imageurl.url }}">
+                    <img class="card-img-top"
+                          src="{{ im.url }}" width="{{ im.width }}" height="{{ im.height }}"
+
+                     alt="{{ image.category.name }}"       > </a>
+                {% endthumbnail %}
+                    <div class="card-body">
+                          <p class="card-text" id="name{{ image.pk }}">{{ image.name }} </p>
+                          <p class="card-text" id="nameAO{{ image.pk }}">{{ image.nameAfaanOromoo }} </p>
+                          <div id="tags{{ image.pk }}">
+                              {% for tag in image.tags.all%}
+                                <a href="#" class="list-inline-item text-success">
+                                    <h5><span class="text-success">#{{tag.name}}</span></h5></a>
+                             {% endfor %}
+                          </div>
+                          <br/>
+                          <small class="text-muted "><i class="fa fa-eye te"></i>{{ image.viewCount }}     </small>
+                          <small class="text-muted"><i class="fa fa-download"></i>{{ image.downloadCount }}</small>
+
+                        <div class="btn-group btn-group-sm float-right " role="group" aria-label="Basic example">
+                              <button type="button" onclick='tagsHandler("{{ image.pk }}","{{ image.get_my_tag }}")' class="btn btn-success btn-edit"  data-toggle="modal" data-target="#editModal{{ image.pk }}">Edit</button>
+                              <button type="button" class="btn btn-danger" data-toggle="modal" data-target="#deleteModal{{ image.pk }}">Delete</button>
+                          </div>
+                    </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="modal" id="deleteModal{{ image.pk }}"tabindex="-1" role="dialog">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title">Modal title</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div class="modal-body">
+                <p>Are you sure you want to delete the image</p>
+              </div>
+              <div class="modal-footer">
+                <button class="btn btn-danger" onclick="deletePhoto('{{ image.pk }}')" >Delete</button>
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Dismiss</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal fade" id="editModal{{ image.pk }}" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+          <div class="modal-dialog" role="document">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">New message</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <form class="form-control" method="post"
+                      action="{% url 'account:edit-published-photo' pk=image.pk%}"
+                    id="editForm{{ image.pk }}"
+              >
+
+              <div class="modal-body">
+                     <div class="form-group">
+                        <label for="recipient-name" class="col-form-label">Name:</label>
+                        <input type="text" name="name" class="form-control" id="name" value="{{ image.name }}">
+                      </div>
+                     <div class="form-group">
+                        <label for="recipient-name" class="col-form-label">Name in Afaan Oromoo:</label>
+                        <input type="text" name="nameAfaanOromoo" class="form-control" id="name" value="{{ image.nameAfaanOromoo }}">
+                      </div>
+
+
+                  {% csrf_token %}
+
+                    <input type="text" name="tags" placeholder="Tags" class="tm-input{{ image.id }}"/>
+
+
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                  <button class="btn btn-primary "  onclick="editphoto('{{ image.pk }}')">Edit</button>
+              </div>
+                  </form>
+            </div>
+          </div>
+        </div>
+    {% endfor %}
+    </div>
+
+{% include 'account/paginator.html' with page=images %}
+
+{% endblock %}
+
+
+{% block javascript %}
+  <script src="{% static 'account/vendor/tagmanager/tagmanager.js'%}"></script>
+
+    <script>
+
+function tagsHandler(id,tags){
+
+        jQuery(".tm-input"+id).tagsManager({
+          prefilled: tags
+        });
+
+        fixTagsCSS();
+        jQuery(".tm-input"+id).on('tm:pushed', function(e, tag) {
+            fixTagsCSS()
+        });
+
+}
+
+function fixTagsCSS() {
+        $(".tm-tag-remove").addClass("badge badge-light");
+        $(".tm-tag-remove").css({"paddind":"5px","margin":"5px"});
+        $(".tm-tag").css({"paddind":"5px","margin":"5px"});
+        $(".tm-tag").addClass("badge badge-success badge-pill")
+}
+
+function deletePhoto(id){
+          $.ajax(
+              {url:"{% url 'account:delete-published-photo' %}",
+                data:{id:id,action:"delete"},
+              success:function(data){
+              if (data.status ==  "ok"){
+                  $("#deleteModal"+id).modal('hide');
+                  $("#div"+id ).remove();
+              }else {
+
+              }
+              }});
+}
+
+function editphoto(id) {
+    var formId = "#editForm" + id;
+    $(formId).submit(function(e) {
+
+        var form = $(this);
+        var url = form.attr('action');
+
+        $.ajax({
+               type: "POST",
+               url: url,
+               data: form.serialize(), // serializes the form's elements.
+               success: function(data)
+               {
+                   if (data.status ==  "ok"){
+
+                       var name ="#name"+id;
+                       var nameAO = "#nameAO"+id;
+                       var modal = "#editModal"+id;
+
+                       $(name).text(data.name);
+                       $(nameAO).text(data.nameAfaanOromoo);
+
+                       tm_id =".tm-input"+id;
+                        tags = data.tags.split(",")
+                        jQuery(tm_id).tagsManager({
+                          prefilled: tags
+                        });
+
+                    var linkDiv = "#tags"+id;
+                    $(linkDiv).empty()
+
+                    txt= '';
+                    for (i=0 ;i<tags.length;i++){
+                        var element =' <a href="#" class="list-inline-item text-success">'+
+                                '<h5><span class="text-success">#'+tags[i]+'</span></h5>'+
+                                '</a>'
+                        txt += element;
+                    }
+                    $(linkDiv).append(txt);
+                       $(modal).modal('hide');
+                   }else {
+                       var x = document.getElementById("snackbar");
+                      // Add the "show" class to DIV
+                      x.className = "show";
+                      // After 3 seconds, remove the show class from DIV
+                      setTimeout(function(){ x.className = x.className.replace("show", ""); }, 3000);
+                   }
+
+               },
+                 error: function (data) {
+                    console.log('An error occurred.');
+                    console.log(data);
+                }
+             });
+
+        e.preventDefault(); // avoid to execute the actual submit of the form.
+    });
+}
+
+    </script>
+{% endblock javascript %}

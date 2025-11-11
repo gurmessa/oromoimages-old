@@ -1,0 +1,51 @@
+{% extends 'account/dashboard/main-base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block content %}
+
+  <div class="container">
+    <div class="card card-login mx-auto mt-5">
+      <div class="card-body">
+
+      <form class="form-signin" method="post" action="{% url 'account:login' %}">
+
+
+          {% if signed_up%}
+              <div class="alert alert-success">
+                You have successfully <strong>signed up</strong>
+              </div>
+          {% endif %}
+
+          {% if form.has_error %}
+              <p>{{ form.errors }}</p>
+          {% endif %}
+           {{ form|crispy }}
+
+
+          <label for="inputUsername" class="sr-only">Username</label>
+          <label for="inputPassword" class="sr-only">Password</label>
+
+
+          <button class="btn btn-lg btn-success btn-block" type="submit">Sign in</button>
+
+          <a class="btn btn-lg btn-danger btn-block" href="{% url 'account:signup' %}">Register</a>
+    <a class="btn btn-lg  btn-block text-white" style="background-color:  rgb(62, 91, 151) "
+       href="{% url 'social:begin' 'facebook' %}">
+        <i class="fa fa-facebook-square"></i> Login with Facebook
+    </a>
+
+                <div class="text-center">
+          <a class="d-block small mt-3" href="{% url 'account:password_reset' %}">
+              Forgot password</a>
+          </div>
+
+          <p class="text-center mt-5 mb-3 text-muted">&copy; 2018</p>
+
+
+          {% csrf_token %}
+      </form>
+      </div>
+    </div>
+
+
+{% endblock content %}

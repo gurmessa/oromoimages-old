@@ -1,0 +1,188 @@
+{% extends 'imagestock/newbase.html' %}
+{% load static %}
+
+
+{% block style %}
+    <link href="{% static 'imagestock/css/backgroud.css' %}" rel="stylesheet">
+    <link href="{% static 'imagestock/css/cards-gallery.css' %}" rel="stylesheet">
+    <!--swiper -->
+    <link rel="stylesheet" href="{% static 'imagestock/css/swiper.css' %}">
+    <link rel="stylesheet" href="{% static 'imagestock/css/aos.css' %}">
+    <link rel="stylesheet" href="{% static 'imagestock/css/stylephoton.css' %}">
+    
+{% endblock style %}
+
+{% block content %}
+ {% load thumbnail %}
+
+
+
+  <div class="site-wrap">
+
+    <div class="site-mobile-menu">
+      <div class="site-mobile-menu-header">
+        <div class="site-mobile-menu-close mt-3">
+          <span class="icon-close2 js-menu-toggle"></span>
+        </div>
+      </div>
+      <div class="site-mobile-menu-body"></div>
+    </div>
+    
+
+
+
+
+
+
+  <div class="container-fluid" data-aos="fade" data-aos-delay="500" >
+    <div class="swiper-container images-carousel">
+        <div class="swiper-wrapper">
+
+            {% for collection in collections%}
+            <div class="swiper-slide">
+              <div class="image-wrap">
+                <div class="image-info">
+                  <h2 class="mb-3">{{collection.title}}</h2>
+                  <a href="{% url 'imagestock:collection' collection=collection.title %}" class="btn btn-outline-white py-2 px-4">More Photos</a>
+                </div>
+           
+              
+                           {% thumbnail collection.get_image.imageurl "200x200" crop="top" as im %}
+                       <img class="img-responsive card-img-top rounded"
+                            src="{{ im.url }}"  height="{{ im.height }}"
+                            alt="{{ im.name }}{{ im.nameAfaanOromoo }}">
+                          {% empty %}
+                          <p>No image</p>
+                      {% endthumbnail %}
+
+              </div>
+            </div>
+            {% endfor %}
+
+        </div>
+
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev text-center text-light"><i class="fa fa-angle-left"></i></div>
+        <div class="swiper-button-next text-center text-light"><i class="fa fa-angle-right"></i></div>
+        <div class="swiper-scrollbar"></div>
+    </div>
+  </div>
+
+
+        
+    
+  </div>
+
+
+
+
+
+   <section class="gallery-block cards-gallery">
+      <div class="container">
+          <div class="heading">
+            <h2 class="text-info">Categories</h2>
+          </div>
+          <div class="row">
+              {% for category in categories %}
+
+              <div class="col-md-6 col-lg-4 ">
+                  <div class="card  transform-on-hover">
+                    <a  href="{% url 'imagestock:category' category=category.title %}">
+                      <div  class="row card-body text-center p-0 m-0">
+                      <div class="col-8 p-0 m-0" >  
+                      {% thumbnail category.get_images.0.imageurl "200x200" crop="top" as im %}
+                       <img class="img-responsive card-img-top rounded"
+                            src="{{ im.url }}"  height="{{ im.height }}"
+                            alt="{{ im.name }}{{ im.nameAfaanOromoo }}">
+                          {% empty %}
+                          <p>No image</p>
+                      {% endthumbnail %}
+                      </div>
+
+                      <div class="col-4 pl-2 pr-0 " >
+                      {% thumbnail category.get_images.1.imageurl "100x100" crop="top" as im %}
+                          <img class="img-responsive rounded pb-1" src="{{ im.url }}"  height="{{ im.height }}" 
+                          style="width: 100%;" 
+                                alt="" style="background: green">
+                       {% endthumbnail %}
+                      
+                      {% thumbnail category.get_images.2.imageurl "100x100" crop="top" as im %}
+                          <img class="img-responsive rounded pt-1" src="{{ im.url }}"  height="{{ im.height }}"
+                                style="width: 100%" alt="">
+                       {% endthumbnail %}
+                      </div>
+
+
+                      </div>
+
+                    </a>
+                      <div class="card-header">
+                          <h6 class="text-center"><a href="{% url 'imagestock:category' category=category.title %}">{{ category.title }}</a></h6>
+                      </div>
+                  </div>
+              </div>
+         
+              {% endfor %}
+
+          </div>
+      </div>
+    </section>
+
+
+
+
+
+      <!-- Categories Widget -->
+    <div class="container border-info" >
+          <div class="card my-4 text-center">
+            <h5 class="card-header bg-info text-light">Tags</h5>
+            <div class="card-body">
+
+
+              <div class="row">
+
+              {% for tag in tags %}
+
+                <div class="col-lg-3  col-md-4 col-xs-6">
+                  <ul class="list-unstyled mb-0">
+                    <li >
+                      <a class="text-light badge badge-info  " href="{% url 'imagestock:tag' tag=tag.name %}">{{  tag.name }}</a>
+                    </li>
+                  </ul>
+                </div>
+
+              {% endfor %}
+
+              </div>
+            </div>
+          </div>
+    </div>
+
+{% endblock content %}
+
+
+
+{% block javascript%}
+<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<script>
+  (adsbygoogle = window.adsbygoogle || []).push({
+    google_ad_client: "ca-pub-5504593159538275",
+    enable_page_level_ads: true
+  });
+</script>
+
+
+
+
+<!--  <script src="{% static 'imagestock/vendor/photon/jquery-3.3.1.min.js' %}"></script>-->
+  <script src="{% static 'imagestock/vendor/photon/jquery-migrate-3.0.1.min.js' %}"></script>
+  <script src="{% static 'imagestock/vendor/photon/owl.carousel.min.js' %}"></script>
+  <script src="{% static 'imagestock/vendor/photon/jquery.stellar.min.js' %}"></script>
+  <script src="{% static 'imagestock/vendor/photon/jquery.countdown.min.js' %}"></script>
+  <script src="{% static 'imagestock/vendor/photon/jquery.magnific-popup.min.js' %}"></script>
+  <script src="{% static 'imagestock/vendor/photon/swiper.min.js' %}"></script>
+  <script src="{% static 'imagestock/vendor/photon/aos.js' %}"></script>
+  <script src="{% static 'imagestock/vendor/photon/main.js' %}"></script>
+
+
+{% endblock %}

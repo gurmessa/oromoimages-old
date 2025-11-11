@@ -1,0 +1,28 @@
+{% extends 'account/dashboard/main-base.html' %}
+
+{% load crispy_forms_tags %}
+
+{% block content %}
+
+    <div class="container ">
+        <div class="card col-md-6 mx-auto mt-5">
+         <div class="card-header">Register an account</div>
+
+            {% if form.subject.errors %}
+                <ol >
+                {% for error in form.subject.errors %}
+                    <li ><strong>{{ error|escape }}</strong></li>
+                {% endfor %}
+                </ol>
+            {% endif %}
+
+              <form class="form-control" method="post" action="{% url 'account:signup' %}">
+                  {{ form|crispy }}
+                  {% csrf_token %}
+
+                  <input type="submit" class="btn btn-success btn-block" value="Register">
+              </form>
+            </div>
+    </div>
+
+{% endblock content %}

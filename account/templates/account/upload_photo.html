@@ -1,0 +1,61 @@
+{% extends 'account/dashboard/base.html' %}
+{%  load static %}
+
+{% block css %}
+  <link href="{% static 'account/vendor/tagmanager/tagmanager.css'%}" rel="stylesheet">
+{% endblock css %}
+{% block breadcrumb %}
+    <li class="breadcrumb-item active">Upload photo</li>
+{% endblock breadcrumb %}
+
+{% block content %}
+    <form class="form-control" method="post"
+          action="{% url 'account:upload' %}"
+          enctype="multipart/form-data">
+
+          {% if form.has_error %}
+              <p>{{ form.errors }}</p>
+          {% endif %}
+        {{ form.as_p }}
+        {% csrf_token %}
+      <div class="form-group row">
+        <label for="tags" class="col-form-label">Tags</label>
+
+        <input  type="text" name="tags" id="tags" placeholder="Tags" class="tm-input"/>
+      </div>
+
+      <input type="submit" class="btn btn-primary" value="Upload">
+
+    </form>
+
+{% endblock content %}
+
+{% block javascript %}
+
+
+  <script src="{% static 'account/vendor/tagmanager/tagmanager.js'%}"></script>
+  <script>
+        jQuery(".tm-input").tagsManager();
+    </script>
+    <script>
+
+    tagsHandler();
+    function tagsHandler(){
+
+            fixTagsCSS();
+            jQuery(".tm-input").on('tm:pushed', function(e, tag) {
+                fixTagsCSS()
+            });
+
+    }
+
+    function fixTagsCSS() {
+            $(".tm-tag-remove").addClass("badge badge-light");
+            $(".tm-tag-remove").css({"paddind":"5px","margin":"5px"});
+            $(".tm-tag").css({"paddind":"5px","margin":"5px"});
+            $(".tm-tag").addClass("badge badge-success badge-pill")
+    }
+
+
+    </script>
+{% endblock javascript %}

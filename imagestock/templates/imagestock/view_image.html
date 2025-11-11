@@ -1,0 +1,316 @@
+{% extends 'imagestock/newbase.html' %}
+
+{% load static %}
+{% load humanize %}
+{% load cloudinary %}
+{% load thumbnail %}
+
+{% block style%}
+    <link href="{% static 'imagestock/css/view-image.css'%}" rel="stylesheet">
+    <link href="{% static 'imagestock/css/compact-gallery.css'%}" rel="stylesheet">
+
+    <meta name="description" content="{{ image.name }} \n {{ image.nameAfaanOromoo }} \n {{ image.image.url }}">
+    <!---headers for twitter-->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@gurmessa">
+    <meta name="twitter:title" content="{{ image.name }} \n {{ image.nameAfaanOromoo }}">
+    <meta name="twitter:description" content="{{ image.get_my_tag }}">
+    <meta name="twitter:creator" content="@gurmessa">
+    <meta name="twitter:image" content="{{ image.image.url }}">
+    <meta name="twitter:domain" content="'https://www.oromoimages.com/image/{{ image.slug }}">
+    
+    
+    <meta property="og:url"  content="https://www.oromoimages.com/image/{{ image.slug }}" />
+    <meta property="og:title"  content="{{ image.name }} \n {{ image.nameAfaanOromoo }}" />
+    <meta property="og:description" content="{{ image.get_my_tag }}" />
+    <meta property="og:image" content="{{ image.image.url }}" />
+
+    
+    <script async custom-element="amp-auto-ads"
+        src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js">
+    </script>
+{% endblock %}
+{% block nav-item %}
+        
+{% endblock nav-item %}
+
+{% block page-text %}
+
+  <h5 class="page-header ml-3" > {{ image.name }}  <br>{{ image.nameAfaanOromoo }}</h5>
+ 
+{% endblock page-text %}
+
+
+
+{% block content %}
+
+
+    <!-- Page Content -->
+    <div class="container mt-5">
+
+      <div class="row">
+
+        <!-- Post Content Column -->
+        <div class="col-lg-8">
+
+            <div>
+                <div class="hovereffect2  mx-auto text-center ">
+
+                    <img class="img-responsive img-fluid image2" src="{{ image.modified_image.url }}" alt="{{ im.name }}{{ im.nameAfaanOromoo }}" >
+                    <div class="btn-group pt-2" role="group" aria-label="Basic example">
+
+                                <a href="http://twitter.com/share?text={{ image.name }}&url=https://oromoimages.com/image/{{ image.slug }}&hashtags={{ image.get_my_tag }}" class="btn btn-outline-info">Tweet
+                                    <span class="fa fa-twitter"></span>
+                                </a>
+                                <a href="#" id="shareBtn" class="btn btn-outline-info">Share
+                                    <span class="fa fa-facebook"></span>
+                                </a>
+
+                                <a class="btn btn-outline-info"  href="#graphcomment">Comment
+                                    <i class="fa fa-comment "></i>
+                                </a>
+                     
+
+
+                    </div>
+                    <div class="">
+                            <h2>{{ image.caption }} {{ image.name }}</h2>
+                    </div>
+                </div>
+            </div>
+
+         <hr>
+
+          <div class=" mx-auto text-center align-content-center" >
+            <ul class="list-inline">
+             {% for tag in image.tags.all%}
+                <a href="{% url 'imagestock:tag' tag=tag.name %}" class="list-inline-item">
+                    <h5><span class="badge badge-info badge-pill">{{tag.name}}</span></h5></a>
+             {% endfor %}
+
+            </ul>
+
+
+          </div>
+
+        </div>
+
+
+        <!-- Sidebar Widgets Column -->
+        <div class="col-lg-4">
+            <form target="_blank" method="post" action="{% url 'imagestock:download' slug=image.slug %}">
+            {% csrf_token %}
+
+            <div class="btn-group btn-block">
+              <button type="submit" class="btn btn-lg btn-info btn-block" >Download</button>
+
+            <!--
+              <button type="button" class="btn btn-success dropdown-toggle dropdown-toggle-split" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <span class="sr-only">Toggle Dropdown</span>
+              </button>
+              <div class="dropdown-menu">
+                <a class="dropdown-item" href="#">100 * 120 </a>
+                <a class="dropdown-item" href="#">256 * 580</a>
+                <a class="dropdown-item" href="#">1280 * 860</a>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" href="#">Separated link</a>
+              </div>
+               -->
+
+            </div>
+            </form>
+
+
+            <div class="card my-4 ">
+                <h5 class="card-header">Uploaded by</h5>
+                <div class="card-body">
+                    <a href="{% url 'imagestock:photographer' username=image.uploadedBy.user.username %}" >
+
+
+
+
+                     {% thumbnail image.uploadedBy.profile_photo "60" crop="center" as im %}
+                         <img class="img img-responsive rounded float-left"
+                          src="{{ im.url }}" width="{{ im.width }}" height="{{ im.height }}"
+                                 >
+                     {% empty %}
+
+                     {% endthumbnail %}
+
+                        </a>
+                     <a href="{% url 'imagestock:photographer' username=image.uploadedBy.user.username %}" class="text-info">
+                         {{ image.uploadedBy.user.first_name }}
+                         {{ image.uploadedBy.user.last_name }}</a>
+
+                </div>
+            </div>
+
+          <div class="card my-4 border-info">
+            <div class="card-body">
+                 <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">Image type
+                        <span class="text-muted">{{ image.format }} </span></li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">Resolution
+                        <span class="text-muted">{{ image.resolution }}</span></li>
+                    
+                    <li class="list-group-item d-flex justify-content-between align-items-center">Uploaded
+                        <span class="text-muted">{{ image.publish|naturaltime }}</span></li>
+
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span class="">Views <i class="fa fa-eye"></i></span>
+                        <span class="badge badge-info badge-pill"> {{ image.viewCount|intword }}
+                        </span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <span class="">Downloads <i class="fa fa-download"></i> </span>
+                        <span class="badge badge-info badge-pill">
+                        {{ image.downloadCount|intword }}
+                        </span>
+                    </li>
+                 </ul>
+            </div>
+
+          </div>
+
+
+
+
+
+
+
+        </div>
+
+        <div class="col-lg-8">
+
+              <section class="gallery-block compact-gallery">
+                <div class="container">
+                    
+               
+                   
+                    <hr>
+                    <div class=" text-center">
+                        <h3>Related images</h3>
+                    </div>
+                     <hr>
+
+                    <div class="row no-gutters">
+                        {% for similar_image in similar_images %}
+                        <div class="col-lg-3 col-md-4 col-sm-6 col-xs-6  col-md-4 col-lg-3 item zoom-on-hover">
+                            <a href="{% url 'imagestock:view-image' slug=similar_image.slug %}">
+                                {% thumbnail similar_image.imageurl "210x140" crop="center" as im %}
+                                <img class="img-fluid image" src="{{ im.url }}"
+                              alt="{{ im.name }}{{ im.nameAfaanOromoo }">
+                                {% endthumbnail %}
+                                <span class="description">
+                                    <span class="description-heading">{{ similar_image.name|truncatewords:3 }}</span>
+                                    <span class="description-body">{{ similar_image.nameAfaanOromoo|truncatewords:3 }}</span>
+                                </span>
+                            </a>
+                        </div>
+                        {% endfor %}
+
+                    </div>
+                </div>
+            </section>
+
+
+            <div id="graphcomment"></div>
+        </div>
+
+      </div>
+      <!-- /.row -->
+
+    </div>
+    <!-- /.container -->
+
+{% endblock content %}
+
+{%  block javascript %}
+
+<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<script>
+  (adsbygoogle = window.adsbygoogle || []).push({
+    google_ad_client: "ca-pub-5504593159538275",
+    enable_page_level_ads: true
+  });
+</script>
+
+
+
+
+
+
+<script>
+
+
+    document.getElementById('shareBtn').onclick = function() {
+    var img_url= '{{ image.image.url }}';
+    var url = 'https://www.oromoimages.com/image/{{ image.slug }}';
+        FB.ui({
+      method: 'share_open_graph',
+      action_type: 'og.likes',
+      action_properties: JSON.stringify({
+        object:{
+    'og:url':url,
+    'og:title':'{{ image.name }} \n {{ image.nameAfaanOromoo }}',
+    'og:description':'{{ image.get_my_tag }}',
+    'og:image': img_url
+    }
+      })
+    }, function(response){});
+    }
+        </script>
+
+
+
+
+        <script>
+          window.fbAsyncInit = function() {
+            FB.init({
+              appId            : '425320998293761',
+              autoLogAppEvents : true,
+              xfbml            : true,
+              version          : 'v3.1'
+            });
+          };
+
+          (function(d, s, id){
+             var js, fjs = d.getElementsByTagName(s)[0];
+             if (d.getElementById(id)) {return;}
+             js = d.createElement(s); js.id = id;
+             js.src = "https://connect.facebook.net/en_US/sdk.js";
+             fjs.parentNode.insertBefore(js, fjs);
+           }(document, 'script', 'facebook-jssdk'));
+        </script>
+
+
+        <script>
+            $('img').bind('contextmenu', function(e) {
+                return false;
+            });
+        </script>
+
+
+
+        <script type="text/javascript">
+
+  /* - - - CONFIGURATION VARIABLES - - - */
+
+  // make sure the id is yours
+  window.gc_params = {
+    graphcomment_id: 'oromoimages',
+
+    // if your website has a fixed header, indicate it's height in pixels
+    fixed_header_height: 0,
+  };
+
+  /* - - - DON'T EDIT BELOW THIS LINE - - - */
+
+  (function() {
+    var gc = document.createElement('script'); gc.type = 'text/javascript'; gc.async = true;
+    gc.src = 'https://graphcomment.com/js/integration.js';
+    (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(gc);
+  })();
+</script>
+
+{% endblock javascript %}

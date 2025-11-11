@@ -1,0 +1,205 @@
+{% extends 'account/dashboard/base.html' %}
+{% load static %}
+{% block style %}
+
+{% endblock style %}
+{% block breadcrumb %}
+    <li class="breadcrumb-item active">Charts</li>
+{% endblock breadcrumb %}
+
+{% block content %}
+
+
+      <!-- Area Chart Example-->
+ <div class="row">
+
+      <div class="card mb-3 col-lg-9">
+        <div class="card-header">
+          <i class="fa fa-area-chart"></i> Uploads in the last 15 days</div>
+        <div class="card-body">
+          <canvas id="myAreaChart" width="100%" height="30"></canvas>
+        </div>
+        <div class="card-footer small text-muted" hidden>Updated yesterday at 11:59 PM</div>
+      </div>
+
+        <div class="col-lg-3">
+          <!-- Example Pie Chart Card-->
+          <div class="card mb-3">
+            <div class="card-header">
+              <i class="fa fa-pie-chart"></i>  Status</div>
+            <div class="card-body">
+              <canvas id="myPieChart" width="100%" height="100"></canvas>
+            </div>
+            <div class="card-footer small text-muted" hidden>Updated yesterday at 11:59 PM</div>
+          </div>
+        </div>
+ </div>
+        <div class="col-lg-8" hidden>
+          <!-- Example Bar Chart Card-->
+          <div class="card mb-3">
+            <div class="card-header">
+              <i class="fa fa-bar-chart"></i> Download count</div>
+            <div class="card-body">
+              <canvas id="myBarChart" width="100" height="50"></canvas>
+            </div>
+            <div class="card-footer small text-muted" hidden>Updated yesterday at 11:59 PM</div>
+          </div>
+        </div>
+      </div>
+
+{% endblock content %}
+{% block javascript%}
+        <!--script src="{% static 'account/js/sb-admin-charts.min.js'%}"></script-->
+    <script>
+
+     // Chart.js scripts
+// -- Set new default font family and font color to mimic Bootstrap's default styling
+Chart.defaults.global.defaultFontFamily = '-apple-system,system-ui,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
+Chart.defaults.global.defaultFontColor = '#292b2c';
+// -- Area Chart Example
+function lineChart(ctx,data,labels) {
+    var myLineChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: "Photos",
+          lineTension: 0.3,
+          backgroundColor: "rgba(2,117,216,0.2)",
+          borderColor: "rgba(2,117,216,1)",
+          pointRadius: 5,
+          pointBackgroundColor: "rgba(2,117,216,1)",
+          pointBorderColor: "rgba(255,255,255,0.8)",
+          pointHoverRadius: 5,
+          pointHoverBackgroundColor: "rgba(2,117,216,1)",
+          pointHitRadius: 20,
+          pointBorderWidth: 2,
+          data: data,
+        }],
+      },
+      options: {
+        scales: {
+          xAxes: [{
+            time: {
+              unit: 'date'
+            },
+            gridLines: {
+              display: false
+            },
+            ticks: {
+              maxTicksLimit: 7
+            }
+          }],
+          yAxes: [{
+            ticks: {
+              min: 0,
+              max: 100,
+              maxTicksLimit: 5
+            },
+            gridLines: {
+              color: "rgba(0, 0, 0, .125)",
+            }
+          }],
+        },
+        legend: {
+          display: false
+        }
+      }
+    });
+
+}
+
+// -- Bar Chart Example
+
+function barChart(ctx,data,labels) {
+    var myLineChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: labels,
+        datasets: [{
+          label: "Downloads",
+          backgroundColor: "rgba(2,117,216,1)",
+          borderColor: "rgba(2,117,216,1)",
+          data: data,
+        }],
+      },
+      options: {
+        scales: {
+          xAxes: [{
+            time: {
+              unit: 'month'
+            },
+            gridLines: {
+              display: false
+            },
+            ticks: {
+              maxTicksLimit: 6
+            }
+          }],
+          yAxes: [{
+            ticks: {
+              min: 0,
+              max: 1000,
+              maxTicksLimit: 5
+            },
+            gridLines: {
+              display: true
+            }
+          }],
+        },
+        legend: {
+          display: false
+        }
+      }
+    });
+}
+
+// -- Pie Chart Example
+function pieChart(draft,deleted,confirmed){
+     var ctx = document.getElementById("myPieChart");
+    var myPieChart = new Chart(ctx, {
+      type: 'pie',
+      data: {
+        labels: ["Draft", "Deleted", "Confirmed"],
+        datasets: [{
+          data: [draft,deleted,confirmed],
+          backgroundColor: ['#007bff', '#dc3545',  '#28a745'],
+        }],
+      },
+    });
+}
+    </script>
+
+    <script>
+    $(function() {
+      $.ajax({url:"{% url 'account:get_upload_stats' %}",success:function(result){
+
+        var ctx = document.getElementById("myAreaChart");
+        lineChart(ctx,result['view_counts'],result['dates']);
+
+      }});
+      /*
+      $.ajax({url:"{/% url 'account:get_download_stats' %}",success:function(result){
+
+          var ctx = document.getElementById("myBarChart");
+          barChart(ctx,result['download_counts'],result['labels']);
+
+
+       // var ctx = document.getElementById("myAreaChart");
+       // lineChart(ctx,result['view_counts'],result['dates']);
+
+      }});*/
+
+      $.ajax({url:"{% url 'account:get_pie_chart_stats' %}",success:function(result){
+
+          pieChart(result['draft'],result['deleted'],result['confirmed']);
+
+
+       // var ctx = document.getElementById("myAreaChart");
+       // lineChart(ctx,result['view_counts'],result['dates']);
+
+      }});
+    });
+
+    </script>
+{% endblock javascript%}
